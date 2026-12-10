@@ -105,7 +105,7 @@ class StudentApi implements StudentRepository {
               headers: _headers,
               body: jsonEncode(student.toJson()),
             )
-          : _client.update(
+          : _client.put(
               _uri('students/${student.id}'),
               headers: _headers,
               body: jsonEncode(student.toJson()),
