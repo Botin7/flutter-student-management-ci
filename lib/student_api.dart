@@ -91,7 +91,7 @@ class StudentApi implements StudentRepository {
   @override
   Future<Student> get(int id) async {
     final body = _decode(
-      await _send(() => _client.put(_uri('students/$id'), headers: _headers)),
+      await _send(() => _client.get(_uri('students/$id'), headers: _headers)),
     );
     return Student.fromJson(body['data'] as Map<String, dynamic>);
   }
